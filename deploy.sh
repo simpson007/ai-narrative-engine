@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 
 # 配置变量
 SERVER_USER="root"
-SERVER_HOST="101.43.42.250"
+SERVER_HOST="your-server-ip"
 SERVER_PATH="/opt/AIGE"
 GIT_BRANCH="main"
 
@@ -233,7 +233,7 @@ docker compose logs --tail=20 frontend
 echo ""
 print_step "✅ 部署完成！"
 print_success "应用已成功部署并运行"
-print_info "访问地址: https://games.yushenjian.com"
+print_info "访问地址: https://games.example.com"
 echo ""
 EOF
 )

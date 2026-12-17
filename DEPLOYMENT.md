@@ -36,7 +36,7 @@
 
 ```bash
 # 在项目根目录
-cd /Users/yushenjian/Downloads/AIGE-main
+cd /path/to/ai-narrative-engine
 
 # 初始化 Git 仓库（如果还没有）
 git init
@@ -59,15 +59,15 @@ git push -u origin main
 
 ```bash
 # 在服务器上创建裸仓库
-ssh root@101.43.42.250
+ssh root@your-server-ip
 mkdir -p /root/git/AIGE.git
 cd /root/git/AIGE.git
 git init --bare
 exit
 
 # 在本地添加远程仓库
-cd /Users/yushenjian/Downloads/AIGE-main
-git remote add origin root@101.43.42.250:/root/git/AIGE.git
+cd /path/to/ai-narrative-engine
+git remote add origin root@your-server-ip:/root/git/AIGE.git
 git add .
 git commit -m "Initial commit"
 git push -u origin main
@@ -77,7 +77,7 @@ git push -u origin main
 
 ```bash
 # SSH 连接到服务器
-ssh root@101.43.42.250
+ssh root@your-server-ip
 
 # 克隆项目到指定目录
 cd /root
@@ -105,7 +105,7 @@ nano deploy.sh
 
 # 修改以下配置项：
 SERVER_USER="root"              # 服务器用户名
-SERVER_HOST="101.43.42.250"     # 服务器 IP 或域名
+SERVER_HOST="your-server-ip"     # 服务器 IP 或域名
 SERVER_PATH="/opt/AIGE"        # 服务器项目路径
 GIT_BRANCH="main"               # 部署分支
 ```
@@ -117,10 +117,10 @@ GIT_BRANCH="main"               # 部署分支
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 
 # 复制公钥到服务器
-ssh-copy-id root@101.43.42.250
+ssh-copy-id root@your-server-ip
 
 # 测试连接
-ssh root@101.43.42.250
+ssh root@your-server-ip
 ```
 
 ---
@@ -177,7 +177,7 @@ ssh root@101.43.42.250
 
 ```bash
 # 1. SSH 连接到服务器
-ssh root@101.43.42.250
+ssh root@your-server-ip
 
 # 2. 进入项目目录
 cd /opt/AIGE
@@ -190,7 +190,7 @@ cd /opt/AIGE
 
 ```bash
 # SSH 到服务器
-ssh root@101.43.42.250
+ssh root@your-server-ip
 cd /opt/AIGE
 
 # 1. 备份数据库
@@ -219,7 +219,7 @@ docker compose logs -f
 ### 1. 检查容器状态
 
 ```bash
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose ps'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose ps'
 ```
 
 预期输出：
@@ -232,7 +232,7 @@ aige-frontend       aige-frontend       Up
 ### 2. 检查后端健康
 
 ```bash
-curl http://101.43.42.250:8182/health
+curl http://your-server-ip:8182/health
 ```
 
 预期输出：
@@ -246,7 +246,7 @@ curl http://101.43.42.250:8182/health
 ### 3. 检查 MOD 加载
 
 ```bash
-curl http://101.43.42.250:8182/api/game/mods
+curl http://your-server-ip:8182/api/game/mods
 ```
 
 应该能看到 `FateBound` 等游戏信息。
@@ -254,8 +254,8 @@ curl http://101.43.42.250:8182/api/game/mods
 ### 4. 访问前端
 
 打开浏览器访问：
-- HTTP: `http://games.yushenjian.com:3000`
-- HTTPS: `https://games.yushenjian.com`（需配置 Nginx 反向代理）
+- HTTP: `http://games.example.com:3000`
+- HTTPS: `https://games.example.com`（需配置 Nginx 反向代理）
 
 ---
 
@@ -265,7 +265,7 @@ curl http://101.43.42.250:8182/api/game/mods
 
 ```bash
 # 检查 SSH 配置
-ssh -v root@101.43.42.250
+ssh -v root@your-server-ip
 
 # 解决方案：
 # 1. 检查服务器 IP 是否正确
@@ -303,39 +303,39 @@ docker compose build --no-cache
 
 ```bash
 # 检查 MOD 目录
-ssh root@101.43.42.250 'ls -la /opt/AIGE/mods'
+ssh root@your-server-ip 'ls -la /opt/AIGE/mods'
 
 # 查看后端日志
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs backend | grep -i mod'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose logs backend | grep -i mod'
 
 # 检查容器内 MOD 路径
-ssh root@101.43.42.250 'docker exec aige-backend ls -la /app/mods'
+ssh root@your-server-ip 'docker exec aige-backend ls -la /app/mods'
 ```
 
 ### 问题 5：端口被占用
 
 ```bash
 # 检查端口占用
-ssh root@101.43.42.250 'netstat -tulpn | grep -E "8182|3000"'
+ssh root@your-server-ip 'netstat -tulpn | grep -E "8182|3000"'
 
 # 停止占用端口的进程
-ssh root@101.43.42.250 'fuser -k 8182/tcp'
+ssh root@your-server-ip 'fuser -k 8182/tcp'
 
 # 重新启动
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose up -d'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose up -d'
 ```
 
 ### 问题 6：数据库丢失
 
 ```bash
 # 检查备份
-ssh root@101.43.42.250 'ls -lh /opt/AIGE/backups/'
+ssh root@your-server-ip 'ls -lh /opt/AIGE/backups/'
 
 # 恢复最新备份
-ssh root@101.43.42.250 'cd /opt/AIGE && cp backups/chat.db.YYYYMMDD_HHMMSS data/chat.db'
+ssh root@your-server-ip 'cd /opt/AIGE && cp backups/chat.db.YYYYMMDD_HHMMSS data/chat.db'
 
 # 重启服务
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose restart backend'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose restart backend'
 ```
 
 ---
@@ -346,7 +346,7 @@ ssh root@101.43.42.250 'cd /opt/AIGE && docker compose restart backend'
 
 ```bash
 # 在服务器上执行
-ssh root@101.43.42.250
+ssh root@your-server-ip
 cd /opt/AIGE
 
 # 查看提交历史
@@ -370,13 +370,13 @@ git push origin main
 # 方法 2：使用 git reset（谨慎）
 git reset --hard <commit-hash>
 git push -f origin main
-ssh root@101.43.42.250 'cd /opt/AIGE && git pull origin main && docker compose up -d --build'
+ssh root@your-server-ip 'cd /opt/AIGE && git pull origin main && docker compose up -d --build'
 ```
 
 ### 恢复数据库备份
 
 ```bash
-ssh root@101.43.42.250
+ssh root@your-server-ip
 cd /opt/AIGE
 
 # 查看可用备份
@@ -399,29 +399,29 @@ docker compose up -d
 ### 实时查看所有日志
 
 ```bash
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs -f'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose logs -f'
 ```
 
 ### 只看后端日志
 
 ```bash
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs -f backend'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose logs -f backend'
 ```
 
 ### 只看前端日志
 
 ```bash
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs -f frontend'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose logs -f frontend'
 ```
 
 ### 查看最近的日志
 
 ```bash
 # 最近 100 行
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs --tail=100'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose logs --tail=100'
 
 # 最近 50 行后端日志
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs --tail=50 backend'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose logs --tail=50 backend'
 ```
 
 ---
@@ -432,36 +432,36 @@ ssh root@101.43.42.250 'cd /opt/AIGE && docker compose logs --tail=50 backend'
 
 ```bash
 # 重启所有服务
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose restart'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose restart'
 
 # 只重启后端
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose restart backend'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose restart backend'
 ```
 
 ### 停止服务
 
 ```bash
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose down'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose down'
 ```
 
 ### 清理资源
 
 ```bash
 # 清理未使用的 Docker 资源
-ssh root@101.43.42.250 'docker system prune -a'
+ssh root@your-server-ip 'docker system prune -a'
 
 # 清理旧备份（保留最近 10 个）
-ssh root@101.43.42.250 'cd /opt/AIGE/backups && ls -t chat.db.* | tail -n +11 | xargs rm'
+ssh root@your-server-ip 'cd /opt/AIGE/backups && ls -t chat.db.* | tail -n +11 | xargs rm'
 ```
 
 ### 更新环境变量
 
 ```bash
 # 编辑 .env 文件
-ssh root@101.43.42.250 'nano /opt/AIGE/.env'
+ssh root@your-server-ip 'nano /opt/AIGE/.env'
 
 # 重新启动服务使配置生效
-ssh root@101.43.42.250 'cd /opt/AIGE && docker compose restart'
+ssh root@your-server-ip 'cd /opt/AIGE && docker compose restart'
 ```
 
 ---

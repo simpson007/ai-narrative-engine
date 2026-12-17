@@ -16,7 +16,7 @@ services:
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
       - DATABASE_PATH=/app/data/chat.db
       - MODS_PATH=/app/mods
-      - ALLOWED_ORIGINS=https://games.yushenjian.com,http://games.yushenjian.com
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000}
       - GIN_MODE=${GIN_MODE:-release}
     volumes:
       # 持久化数据库文件

@@ -25,7 +25,7 @@ print_step() {
 
 # 配置变量（请根据实际情况修改）
 SERVER_USER="root"
-SERVER_HOST="101.43.42.250"
+SERVER_HOST="your-server-ip"
 SERVER_PATH="/opt/AIGE"
 GIT_REMOTE="git@github.com:simpson007/AIGE.git"
 GIT_BRANCH="main"
