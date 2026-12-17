@@ -1,5 +1,7 @@
 # ai-narrative-engine
 
+**简体中文** | [English](./README.en.md)
+
 > A full-stack LLM-driven interactive narrative & text-adventure engine built with Go (Gin, GORM, WebSocket) and Vue 3 (TypeScript, Pinia, Element Plus), featuring modular story mods, entity/state management, long-context compression, narrative validation, and multi-provider AI routing.
 
 基于 **Go + Vue 3** 构建的 AI 交互式叙事与文字冒险游戏引擎（原名 `AIGE`）。与普通单轮套壳对话不同，本项目在服务端独立设计了**游戏状态机、实体管理、长上下文记忆压缩、叙事一致性校验与可插拔模组（Mod）加载器**，支持多大模型 Provider 动态切换与 WebSocket 实时交互。
