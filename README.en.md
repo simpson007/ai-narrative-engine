@@ -1,8 +1,8 @@
-# ai-narrative-engine
+# FateBound (宿命之下) · ai-narrative-engine
 
-[简体中文](./README.md) | **English**
+[简体中文](./README.md) | **English** | [Live Demo](https://story.justvibe.cloud/)
 
-An LLM-driven interactive narrative and text-adventure engine built with **Go + Vue 3** (formerly `AIGE`). Rather than wrapping a single chat prompt, the backend implements a dedicated game engine with **deterministic state progression, entity tracking, long-context memory compression, narrative validation, pluggable story mods, and multi-provider AI routing**.
+**FateBound (宿命之下)** is an LLM-driven interactive narrative & text-adventure game and underlying engine built with **Go + Vue 3**. Rather than wrapping a single chat prompt, the backend implements a dedicated game engine with **deterministic state progression, entity tracking, long-context memory compression, narrative validation, pluggable story mods (`mods/FateBound`), and multi-provider AI routing**.
 
 ---
 

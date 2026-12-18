@@ -10,6 +10,7 @@ mods/.DS_Store
 backend/chat.db
 backend/AIGE
 frontend/node_modules/
+frontend/dist/
 
 # 环境变量和敏感信息
 .env
